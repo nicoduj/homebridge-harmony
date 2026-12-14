@@ -544,6 +544,9 @@ HarmonySubPlatform.prototype = {
   ///REFRESHING TOOLS
 
   handleRefreshOfCharacteristic() {
+    //the hub can report its state before the config has been read and the services built
+    if (!this.mainService || !this.inputServices) return;
+
     this.updateCurrentInputService();
 
     this.harmonyBase.handleCharacteristicUpdate(
