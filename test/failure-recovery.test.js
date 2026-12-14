@@ -535,3 +535,13 @@ test('expired command budgets reject before dispatch', async (t) => {
   );
   assert.equal(sent, false);
 });
+
+test('an activity message that arrives before the hub config is read is kept, not thrown', (t) => {
+  const f = fixture(t, false);
+  assert.ok(f.p.TVAccessory);
+  assert.doesNotThrow(() => f.p.onMessage('100'));
+  assert.equal(f.p._currentActivity, '100');
+  f.p.readAccessories(structuredClone(data), {});
+  f.p.updateCurrentInputService();
+  assert.equal(f.p._currentInputService.activityId, '100');
+});
