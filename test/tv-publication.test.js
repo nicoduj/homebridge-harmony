@@ -155,3 +155,10 @@ test('external-only configuration still publishes TV and receiver categories', (
   assert.equal(f.registered.length, 0);
   assert.equal(f.removed.length, 0);
 });
+
+test('a hub message before TV accessory discovery does not crash the platform', (t) => {
+  const f = fixture(t);
+  // Simulates the hub pushing a stateDigest/activity change over the
+  // WebSocket before readAccessories() has run and created mainService.
+  assert.doesNotThrow(() => f.main.platforms[0].onMessage('100'));
+});
