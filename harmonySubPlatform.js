@@ -544,6 +544,10 @@ HarmonySubPlatform.prototype = {
   ///REFRESHING TOOLS
 
   handleRefreshOfCharacteristic() {
+    // Hub can push a stateDigest before accessory discovery has created
+    // mainService; skip this refresh and let the next one pick it up.
+    if (!this.mainService) return;
+
     this.updateCurrentInputService();
 
     this.harmonyBase.handleCharacteristicUpdate(
